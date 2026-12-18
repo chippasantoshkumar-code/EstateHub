@@ -1,0 +1,8 @@
+<article class="property-card h-100">
+ <a href="{{ property.get_absolute_url }}" class="image-link">
+ {% if property.image %}<img src="{{ property.image.url }}" alt="{{ property.title }}">{% else %}<div class="image-placeholder">EstateHub</div>{% endif %}
+ <span class="listing-badge">{{ property.get_listing_type_display }}</span></a>
+ <div class="p-3"><div class="price">₹{{ property.price|floatformat:0 }}</div><h3 class="card-title"><a href="{{ property.get_absolute_url }}">{{ property.title }}</a></h3>
+ <p class="muted small mb-3">{{ property.locality }}, {{ property.city }}</p>
+ <div class="property-meta"><span>{{ property.bedrooms }} beds</span><span>{{ property.bathrooms }} baths</span><span>{{ property.area_sqft }} sqft</span></div></div>
+</article>

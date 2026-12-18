@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ property.title }} | EstateHub{% endblock %}
+{% block content %}<section class="container section-space">
+ <a class="back-link" href="{% url 'property_list' %}">← Back to properties</a>
+ <div class="row g-5 mt-1">
+  <div class="col-lg-7">{% if property.image %}<img class="detail-image" src="{{ property.image.url }}" alt="{{ property.title }}">{% else %}<div class="detail-placeholder">EstateHub</div>{% endif %}
+   <div class="mt-4"><p class="eyebrow">Property overview</p><h2>About this property</h2><p class="description">{{ property.description|linebreaks }}</p></div>
+  </div>
+  <div class="col-lg-5"><div class="detail-panel">
+   <span class="listing-badge static">{{ property.get_listing_type_display }}</span><h1 class="detail-title mt-3">{{ property.title }}</h1><p class="muted">{{ property.locality }}, {{ property.city }}</p>
+   <div class="price detail-price">₹{{ property.price|floatformat:0 }}</div>
+   <div class="property-meta py-3 border-top border-bottom"><span>{{ property.bedrooms }} beds</span><span>{{ property.bathrooms }} baths</span><span>{{ property.area_sqft }} sqft</span></div>
+   <p class="mt-3"><strong>Type:</strong> {{ property.property_type }}</p>{% if property.address %}<p><strong>Address:</strong> {{ property.address }}</p>{% endif %}
+   <h3 class="h5 mt-4">Interested in this property?</h3><p class="muted small">Send an enquiry and the listing owner can get in touch.</p>
+   <form method="post">{% csrf_token %}{% for field in form %}<div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field.errors }}{{ field }}</div>{% endfor %}<button class="btn btn-primary w-100">Send enquiry</button></form>
+  </div></div>
+ </div>
+</section>{% endblock %}

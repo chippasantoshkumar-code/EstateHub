@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero"><div class="container hero-inner">
+ <p class="eyebrow">A better way to find your next home</p>
+ <h1>Find a place<br>you'll <em>love</em> to live.</h1>
+ <p class="hero-copy">Explore handpicked homes, apartments and spaces in the neighbourhoods you love.</p>
+ <form class="search-panel row g-2" action="{% url 'property_list' %}">
+  <div class="col-md-5"><input class="form-control form-control-lg" name="q" placeholder="Location, neighbourhood or keyword"></div>
+  <div class="col-md-3"><select class="form-select form-select-lg" name="listing_type"><option value="">Buy or rent</option><option value="Sale">Buy</option><option value="Rent">Rent</option></select></div>
+  <div class="col-md-2"><select class="form-select form-select-lg" name="property_type"><option value="">Property type</option>{% for value,label in property_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></div>
+  <div class="col-md-2 d-grid"><button class="btn btn-primary btn-lg">Search</button></div>
+ </form>
+</div></section>
+<section class="container section-space">
+ <div class="section-heading"><div><p class="eyebrow">Curated for you</p><h2>Featured properties</h2></div><a href="{% url 'property_list' %}">View all properties →</a></div>
+ <div class="row g-4">{% for property in featured %}<div class="col-md-6 col-lg-4">{% include "partials/property_card.html" %}</div>{% empty %}<p class="text-muted">No featured properties yet. Add some through the admin dashboard.</p>{% endfor %}</div>
+</section>
+<section class="container section-space pt-0">
+ <div class="section-heading"><div><p class="eyebrow">Just listed</p><h2>New on EstateHub</h2></div></div>
+ <div class="row g-4">{% for property in latest %}<div class="col-md-6 col-lg-4">{% include "partials/property_card.html" %}</div>{% empty %}<p class="text-muted">Your latest listings will appear here.</p>{% endfor %}</div>
+</section>
+{% endblock %}

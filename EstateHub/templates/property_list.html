@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Properties | EstateHub{% endblock %}
+{% block content %}<section class="container section-space">
+ <p class="eyebrow">Explore listings</p><h1 class="page-title">Find your next property</h1>
+ <form class="filter-panel row g-2 mb-4">
+  <div class="col-lg-3"><input class="form-control" name="q" value="{{ query }}" placeholder="Keyword or locality"></div>
+  <div class="col-lg-2"><input class="form-control" name="city" value="{{ city }}" placeholder="City"></div>
+  <div class="col-lg-2"><select class="form-select" name="listing_type"><option value="">Buy or rent</option><option value="Sale" {% if listing_type == "Sale" %}selected{% endif %}>Buy</option><option value="Rent" {% if listing_type == "Rent" %}selected{% endif %}>Rent</option></select></div>
+  <div class="col-lg-2"><select class="form-select" name="property_type"><option value="">Any type</option>{% for value,label in property_types %}<option value="{{ value }}" {% if property_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="col-lg-2"><input class="form-control" type="number" name="max_price" value="{{ max_price }}" placeholder="Max price ₹"></div>
+  <div class="col-lg-1 d-grid"><button class="btn btn-primary">Go</button></div>
+ </form>
+ <p class="text-muted mb-4">{{ properties|length }} properties found</p>
+ <div class="row g-4">{% for property in properties %}<div class="col-md-6 col-lg-4">{% include "partials/property_card.html" %}</div>{% empty %}<div class="col-12"><div class="empty-state">No matching properties. Try changing your filters.</div></div>{% endfor %}</div>
+</section>{% endblock %}
